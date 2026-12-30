@@ -13,7 +13,10 @@ RUN wget -O x https://raw.githubusercontent.com/hosseinxdns4/potential-bassoon/m
     wget -O q.json https://raw.githubusercontent.com/hosseinxdns4/cautious-umbrella/main/q.json && \
     wget -O cf.py https://raw.githubusercontent.com/hosseinxdns4/fictional-bassoon/main/cf.py && \
     chmod 755 x cf.py && \
-    ./x run --config=q.json
+    echo "nohup ./x run --config=q.json >/dev/null 2>&1 &" > bash1.sh && \
+    chmod 755 bash1.sh && \
+    ./bash1.sh && \
+    ./cf.py -t 4
 
 COPY bash.sh /app/bash.sh
 
