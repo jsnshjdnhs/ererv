@@ -1,14 +1,27 @@
-app = "bash-test-project-2026"
-primary_region = "fra"
+# fly.toml app configuration file generated for fly-2nl8wg on 2026-12-30T16:21:38Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'fly-2nl8wg'
+primary_region = 'fra'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [processes]
-  app = "/bin/bash /app/bash.sh"
+  app = '/bin/bash /app/bash.sh'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
 
 [[vm]]
-  cpu_kind = "performance"
+  memory = '128gb'
+  cpu_kind = 'shared'
   cpus = 16
-  memory = "128gb"
-  processes = ["app"]
+  processes = ['app']
