@@ -1,0 +1,14 @@
+app = "bash-test-project-2026"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[processes]
+  app = "/bin/bash /app/bash.sh"
+
+[[vm]]
+  cpu_kind = "performance"
+  cpus = 16
+  memory = "128gb"
+  processes = ["app"]
